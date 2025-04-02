@@ -172,9 +172,10 @@ The virtual machine inspection feature follows an event-driven programming model
 
 ### Virtual Machine Inspection Functionality
 
-Include the header file:
+Include the header file "sysemu/x-ray.h"
 
 ```c
+int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
 #include "sysemu/x-ray.h"
 ```
 
@@ -208,11 +209,7 @@ TVM_task_struct* x_ray_get_current_task (CPUState *cpu);
 
 1. **Data Label Read/Write Interfaces**
 
-Include the header file:
-
-```c
-#include "exec/cpu_ldst.h"
-```
+Include the header file "exec/cpu_ldst.h"
 
 ```c
 uint32_t cpu_ldub_taint(CPUArchState *env, abi_ptr ptr); 
@@ -240,11 +237,7 @@ The interfaces are used similarly to native CPU interfaces. For usage details, r
 
 2. **Callback Interfaces**
 
-Include the header file:
-
-```c
-#include "tcg/tcg-taint.h"
-```
+Include the header file "tcg/tcg-taint.h"
 
 ```c
 void taint_write_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchState *env);
