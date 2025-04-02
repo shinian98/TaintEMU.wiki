@@ -170,7 +170,7 @@ The virtual machine inspection feature follows an event-driven programming model
 
 ## Programming Interfaces
 
-### Virtual Machine Self-Inspection Functionality
+### Virtual Machine Inspection Functionality
 
 Use the following in the `TaintEMU/x-ray/callback.c` file.
 
@@ -188,7 +188,7 @@ int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
 int x_ray_add_process_hook (TVM_task_struct *task, uint64_t ptr, xray_callback_t cb);
 ```
 
-**Description**: Set a hook function based on the process descriptor and process memory address; when the guest executes the process described by `task` and reaches the address `ptr`, the callback function `cb` is called.
+**Description**: Set a hook function based on the process descriptor and memory address; when the guest executes the process described by `task` and reaches the address `ptr`, the callback function `cb` is called.
 
 **Parameters**:
 - `@task`: The process descriptor.
@@ -199,14 +199,14 @@ int x_ray_add_process_hook (TVM_task_struct *task, uint64_t ptr, xray_callback_t
 TVM_task_struct* x_ray_get_current_task (CPUState *cpu);
 ```
 
-**Description**: Return the process descriptor running on the specified CPU based on CPU information.
+**Description**: Return the process descriptor running on the specified CPU based on CPUState.
 
 **Parameters**:
-- `@cpu`: The specified CPU.
+- `@cpu`: The specified CPUState.
 
 ### Dynamic Information Flow Tracking Functionality
 
-1. **Label Data Read/Write Interfaces**
+1. **Data Label Read/Write Interfaces**
 
 Include the header file:
 
