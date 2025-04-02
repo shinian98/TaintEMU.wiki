@@ -27,7 +27,7 @@ pip3 install meson
 
 Note: Make sure to add `~/.local/bin` to your `PATH` in order to use `meson`.
 
-### 3. Compile TaintEMU-VMI
+### 3. Compile TaintEMU
 
 Navigate to the `xtaint/TaintEMU-VMI` folder and run the following commands:
 
@@ -54,11 +54,11 @@ Open a new terminal (Terminal 1) and navigate to the `xtaint/dqib_arm64-virt` fo
 ./start_x_taint.sh
 ```
 
-![Figure 1-3 Start TaintEMU-VMI](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p3.png)
+![Figure 1-3 Start TaintEMU](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p3.png)
 
 As shown in Figure 1-3, TaintEMU has started successfully.
 
-#### 4.2 Connect to the Emulated USB Serial Port
+#### 4.2 Connect to the Emulated USB Serial
 
 Open another terminal (Terminal 2), navigate to the `xtaint/dqib_arm64-virt` folder, and run:
 
@@ -70,7 +70,7 @@ Open another terminal (Terminal 2), navigate to the `xtaint/dqib_arm64-virt` fol
 
 ![Figure 1-5 TaintEMU Running Debian](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p5.png)
 
-After connecting to the serial port, `TaintEMU-VMI` runs the Debian operating system.
+After connecting to the serial, `TaintEMU` runs the Debian operating system.
 
 ### 5. Communicate with TaintEMU Using QMP Protocol
 
