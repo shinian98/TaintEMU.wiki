@@ -176,7 +176,6 @@ Include the header file "sysemu/x-ray.h"
 
 ```c
 int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
-#include "sysemu/x-ray.h"
 ```
 
 **Description**: Set a hook function based on the function name; when the guest executes the kernel function "name", the callback function `cb` is called.
