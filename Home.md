@@ -8,7 +8,7 @@
 
 ### 1. Prepare necessaries
 
-First, create a directory named `xtaint`, and place `TaintEMU` inside this directory. Next, prepare a guest image (for example, a Debian on ARM64, which can be downloaded form [DQIB](https://people.debian.org/~gio/dqib/)) and place it into the `xtaint` directory.
+First, create a directory named `xtaint`, and place `TaintEMU` inside this directory. Next, prepare a guest image (for example, a Debian on ARM64, which can be downloaded form [DQIB](https://people.debian.org/~gio/dqib/), and the example image of this wiki can be download from this [LINK](https://drive.google.com/file/d/1_KxYqVKyDxhLzvxs3KpabhzULbTC2BcD/view?usp=drive_link)) and place it into the `xtaint` directory.
 
 ![Figure 1-1 xtaint Directory](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p1.png)
 
