@@ -98,7 +98,7 @@ Open another terminal (Terminal 4), navigate to the `xtaint/dqib_arm64-virt` fol
 python3 copy_out_sysmap.py
 ```
 
-Once you see the message `done.`, the kernel symbol table has been copied to the host machine.
+Once you see the message `done.`, the guest kernel symbol table has been copied to the host machine.
 
 ![Figure 1-8 Copying Symbol Table](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p8.png)
 
