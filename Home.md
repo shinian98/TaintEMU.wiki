@@ -166,16 +166,16 @@ This concludes the example.
 
 TaintEMU is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine inspection and dynamic information flow tracking.
 
-The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing tracking labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
+The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing data labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
 
 ## Programming Interfaces
 
 ### Virtual Machine Inspection Functionality
 
-Use the following in the `TaintEMU/x-ray/callback.c` file.
+Include the header file:
 
 ```c
-int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
+#include "sysemu/x-ray.h"
 ```
 
 **Description**: Set a hook function based on the function name; when the guest executes the kernel function "name", the callback function `cb` is called.
@@ -192,7 +192,7 @@ int x_ray_add_process_hook (TVM_task_struct *task, uint64_t ptr, xray_callback_t
 
 **Parameters**:
 - `@task`: The process descriptor.
-- `@ptr`: The process instruction address.
+- `@ptr`: The memory address.
 - `@cb`: The callback function.
 
 ```c
@@ -240,7 +240,11 @@ The interfaces are used similarly to native CPU interfaces. For usage details, r
 
 2. **Callback Interfaces**
 
-Use the following in the `TaintEMU-VMI/accel/tcg-taint.c` file.
+Include the header file:
+
+```c
+#include "tcg/tcg-taint.h"
+```
 
 ```c
 void taint_write_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchState *env);
