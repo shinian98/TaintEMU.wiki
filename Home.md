@@ -8,11 +8,11 @@
 
 ### 1. Prepare necessaries
 
-First, create a directory named `xtaint`, and place `TaintEMU-VMI` inside this directory. Next, prepare a guest machine image (for example, a Debian on ARM64, which can be downloaded form [DQIB](https://people.debian.org/~gio/dqib/)) and place it in the `dqib-arm64-virt` subdirectory of `xtaint`.
+First, create a directory named `xtaint`, and place `TaintEMU` inside this directory. Next, prepare a guest machine image (for example, a Debian on ARM64, which can be downloaded form [DQIB](https://people.debian.org/~gio/dqib/)) and place it into the `xtaint` directory.
 
 ![Figure 1-1 xtaint Directory](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p1.png)
 
-As shown in Figure 1-1, after extraction, the `xtaint` directory contains two folders: `dqib-arm64-virt` and `TaintEMU-VMI`. The `dqib-arm64-virt` folder contains the aarch64 architecture Debian system and its configuration files, while the `TaintEMU-VMI` folder contains all the source code for the tool.
+As shown in Figure 1-1, after this step, the `xtaint` directory contains two folders: `dqib-arm64-virt` and `TaintEMU-VMI`. The `dqib-arm64-virt` folder contains the ARM64 Debian system and its configuration files, while the `TaintEMU-VMI` folder contains all the source code download form this git repository.
 
 ### 2. Install QEMU Compilation Dependencies
 
@@ -25,7 +25,7 @@ sudo apt install build-essential ninja-build make git bison flex gawk libpixman-
 pip3 install meson
 ```
 
-Note: Make sure to add `~/.local/bin` to your `PATH` to use `meson`.
+Note: Make sure to add `~/.local/bin` to your `PATH` in order to use `meson`.
 
 ### 3. Compile TaintEMU-VMI
 
@@ -34,19 +34,19 @@ Navigate to the `xtaint/TaintEMU-VMI` folder and run the following commands:
 ```shell
 mkdir build
 cd build
-../configure --target-list=aarch64-softmmu --enable-sdl --enable-taint-engine
+../configure --target-list=aarch64-softmmu --enable-taint-engine
 make -j8
 ```
 
-After compilation, the directory will contain the executable file `qemu-system-aarch64`.
+After compilation, the `build` directory will contain the executable file `qemu-system-aarch64`.
 
-![Figure 1-2 TaintEMU-VMI Compilation Completed](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p2.png)
+![Figure 1-2 TaintEMU Compilation Completed](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p2.png)
 
-As shown in Figure 1-2, after compilation, the directory contains the executable file `qemu-system-aarch64`.
+As shown in Figure 1-2, after compilation, the `build` directory contains the executable file `qemu-system-aarch64`.
 
-### 4. Use TaintEMU-VMI to Start the aarch64 Architecture Debian System
+### 4. Use TaintEMU to Start the ARM64 Debian System
 
-#### 4.1 Start TaintEMU-VMI
+#### 4.1 Start TaintEMU
 
 Open a new terminal (Terminal 1) and navigate to the `xtaint/dqib_arm64-virt` folder, then run:
 
@@ -56,7 +56,7 @@ Open a new terminal (Terminal 1) and navigate to the `xtaint/dqib_arm64-virt` fo
 
 ![Figure 1-3 Start TaintEMU-VMI](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p3.png)
 
-As shown in Figure 1-3, TaintEMU-VMI has started successfully.
+As shown in Figure 1-3, TaintEMU has started successfully.
 
 #### 4.2 Connect to the Emulated USB Serial Port
 
@@ -68,11 +68,11 @@ Open another terminal (Terminal 2), navigate to the `xtaint/dqib_arm64-virt` fol
 
 ![Figure 1-4 Connect to Emulated USB Serial Port](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p4.png)
 
-![Figure 1-5 TaintEMU-VMI Running Debian](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p5.png)
+![Figure 1-5 TaintEMU Running Debian](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p5.png)
 
 After connecting to the serial port, `TaintEMU-VMI` runs the Debian operating system.
 
-### 5. Communicate with TaintEMU-VMI Using QMP Protocol
+### 5. Communicate with TaintEMU Using QMP Protocol
 
 Open another terminal (Terminal 3), navigate to the `xtaint/dqib_arm64-virt` folder, and run:
 
@@ -82,11 +82,11 @@ Open another terminal (Terminal 3), navigate to the `xtaint/dqib_arm64-virt` fol
 
 ![Figure 1-6 Connect to QMP](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p6.png)
 
-After successfully connecting via QMP, Terminal 3 will display a response from `QEMU`.
+After successfully connecting via QMP, Terminal 3 will receive a response from `QEMU`.
 
-### 6. Configure Virtual Machine Self-Inspection
+### 6. Configure Virtual Machine Inspection
 
-#### 6.1 Retrieve the Kernel Symbol Table
+#### 6.1 Get the Kernel Symbol Table
 
 Wait for the Debian operating system to boot completely until the login prompt appears.
 
@@ -102,7 +102,7 @@ Once you see the message `done.`, the kernel symbol table has been copied to the
 
 ![Figure 1-8 Copying Symbol Table](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p8.png)
 
-#### 6.2 Set Up Virtual Machine Self-Inspection for TaintEMU-VMI
+#### 6.2 Set Up Virtual Machine Inspection for TaintEMU
 
 In Terminal 3, run the following commands:
 
@@ -111,11 +111,11 @@ In Terminal 3, run the following commands:
 { "execute": "setup-vmi", "arguments":{"path":"config.json"} }
 ```
 
-After executing these commands, the virtual machine self-inspection will be successfully configured.
+After executing these commands, the virtual machine inspection function will be successfully configured.
 
-![Figure 1-9 Setting Up Virtual Machine Self-Inspection](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p9.png)
+![Figure 1-9 Setting Up Virtual Machine Inspection](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p9.png)
 
-### 7. Test Virtual Machine Self-Inspection Functionality
+### 7. Test Virtual Machine Inspection Functionality
 
 In Terminal 3, run the command:
 
@@ -123,13 +123,13 @@ In Terminal 3, run the command:
 { "execute": "x-ray-ps" }
 ```
 
-The current list of running processes will be returned, indicating that the self-inspection function is working properly.
+The process list will be returned, indicating that the VMI function is working properly.
 
 ![Figure 1-10 Returning Process List](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p10.png)
 
 ### 8. Test Dynamic Information Flow Tracking Functionality
 
-#### 8.1 Log in as Root User in Terminal 1 and Read USB Serial Port Input Data
+#### 8.1 Log in as Root in Terminal 1 and Read data from USB Serial 0
 
 Log in as the root user:
 
@@ -144,9 +144,9 @@ Run the following command:
 cat /dev/ttyUSB0 | grep hello
 ```
 
-![Figure 1-11 Reading Serial Port Input Data (Terminal 1)](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p11.png)
+![Figure 1-11 Reading Data from USB Serial 0 (Terminal 1)](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p11.png)
 
-#### 8.2 Input Data from Serial Port and Track It
+#### 8.2 Send Data to Serial and Track It
 
 In Terminal 2, type:
 
@@ -154,7 +154,7 @@ In Terminal 2, type:
 hello,world
 ```
 
-![Figure 1-12 Inputting Data into Serial Port (Terminal 2)](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p12.png)
+![Figure 1-12 Sending Data to USB Serial (Terminal 2)](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p12.png)
 
 Terminal 1 will echo the tracking information.
 
@@ -164,15 +164,15 @@ This concludes the example.
 
 ## Feature Overview
 
-TaintEMU-VMI is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine self-inspection and dynamic information flow tracking.
+TaintEMU is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine inspection and dynamic information flow tracking.
 
-The virtual machine self-inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is function call events, and users need to register the corresponding event handler functions as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing tracking labels, as well as callback functions for label read and write operations, which users can utilize as needed to achieve dynamic information flow tracking.
+The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing tracking labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
 
 ## Programming Interfaces
 
 ### Virtual Machine Self-Inspection Functionality
 
-Use the following in the `TaintEMU-VMI/x-ray/callback.c` file.
+Use the following in the `TaintEMU/x-ray/callback.c` file.
 
 ```c
 int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
