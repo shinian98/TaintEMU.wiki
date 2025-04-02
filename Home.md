@@ -8,7 +8,7 @@
 
 ### 1. Prepare necessaries
 
-First, create a directory named `xtaint`, and place `TaintEMU-VMI` inside this directory. Next, prepare a guest machine image (for example, an ARM architecture with a Debian system) and place it in the `dqib-arm64-virt` subdirectory of `xtaint`.
+First, create a directory named `xtaint`, and place `TaintEMU-VMI` inside this directory. Next, prepare a guest machine image (for example, a Debian on ARM64, which can be downloaded form [DQIB](https://people.debian.org/~gio/dqib/)) and place it in the `dqib-arm64-virt` subdirectory of `xtaint`.
 
 ![Figure 1-1 xtaint Directory](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p1.png)
 
