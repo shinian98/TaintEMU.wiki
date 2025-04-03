@@ -242,7 +242,7 @@ Include the header file "tcg/tcg-taint.h"
 void taint_write_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchState *env);
 ```
 
-**Description**: Callback function when marking data is written to memory.
+**Description**: Callback function when labeled data is written to memory.
 
 **Parameters**:
 - `@addr`: The address of the memory being written to.
@@ -254,10 +254,10 @@ void taint_write_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchSta
 void taint_read_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchState *env);
 ```
 
-**Description**: Callback function when marking data is read from memory.
+**Description**: Callback function when labeled data is read from memory.
 
 **Parameters**:
-- `@addr`: The address of the marked data in memory.
+- `@addr`: The address of the labeled data in memory.
 - `@taint`: The label value.
 - `@val`: The value being read.
 - `@env`: The guest environment variable.
@@ -266,10 +266,10 @@ void taint_read_notify (uint64_t addr, uint64_t taint, uint64_t val, CPUArchStat
 void taint_exec_notify (uint64_t addr, uint64_t taint);
 ```
 
-**Description**: Callback function when marking data is executed.
+**Description**: Callback function when labeled data is executed.
 
 **Parameters**:
-- `@addr`: The address of the marked data in memory.
+- `@addr`: The address of the labeled data in memory.
 - `@taint`: The label value.
 - `@val`: The instruction value.
 - `@env`: The guest environment variable.
