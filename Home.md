@@ -166,7 +166,7 @@ This concludes the example.
 
 TaintEMU is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine inspection and dynamic information flow tracking.
 
-The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing data labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as need.
+The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing data labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
 
 ## Programming Interfaces
 
@@ -178,7 +178,7 @@ Include the header file "sysemu/x-ray.h"
 int x_ray_add_kernel_hook (const char *name, xray_callback_t cb);
 ```
 
-**Description**: Set a hook function based on the function name; when the guest executes the kernel function "name", the callback function `cb` is called.
+**Description**: Set a hook function based on the function name; when the guest executes the kernel function `name`, the callback function `cb` is called.
 
 **Parameters**:
 - `@name`: The name of the kernel function.
@@ -232,7 +232,7 @@ void cpu_stl_le_taint(CPUArchState *env, abi_ptr ptr, uint32_t val);
 void cpu_stq_le_taint(CPUArchState *env, abi_ptr ptr, uint64_t val); 
 ```
 
-The interfaces are used similarly to native CPU interfaces. For usage details, refer to the [QEMU API Documentation](https://www.qemu.org/docs/master/devel/index-api.html).
+The interfaces are similar to QEMU native CPU interfaces. For usage details, refer to the [QEMU API Documentation](https://www.qemu.org/docs/master/devel/index-api.html).
 
 2. **Callback Interfaces**
 
