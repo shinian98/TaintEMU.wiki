@@ -84,7 +84,7 @@ Open another terminal (Terminal 3), navigate to the `xtaint/dqib_arm64-virt` fol
 
 After successfully connecting via QMP, Terminal 3 will receive a response from `QEMU`.
 
-### 6. Configure Virtual Machine Inspection
+### 6. Configure Virtual Machine Introspection
 
 #### 6.1 Get the Kernel Symbol Table
 
@@ -102,7 +102,7 @@ Once you see the message `done.`, the guest kernel symbol table has been copied 
 
 ![Figure 1-8 Copying Symbol Table](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p8.png)
 
-#### 6.2 Set Up Virtual Machine Inspection for TaintEMU
+#### 6.2 Set Up Virtual Machine Introspection for TaintEMU
 
 In Terminal 3, run the following commands:
 
@@ -111,11 +111,11 @@ In Terminal 3, run the following commands:
 { "execute": "setup-vmi", "arguments":{"path":"config.json"} }
 ```
 
-After executing these commands, the virtual machine inspection function will be successfully configured.
+After executing these commands, the virtual machine introspection function will be successfully configured.
 
-![Figure 1-9 Setting Up Virtual Machine Inspection](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p9.png)
+![Figure 1-9 Setting Up Virtual Machine Introspection](https://raw.githubusercontent.com/kid1999/TaintEMU/refs/heads/main/images/p9.png)
 
-### 7. Test Virtual Machine Inspection Functionality
+### 7. Test Virtual Machine Introspection Functionality
 
 In Terminal 3, run the command:
 
@@ -164,13 +164,13 @@ This concludes the example.
 
 ## Feature Overview
 
-TaintEMU is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine inspection and dynamic information flow tracking.
+TaintEMU is a QEMU-based dynamic information flow tracking tool that provides high-performance and high-compatibility tracking capabilities across various instruction sets. The functionality consists of two main modules: virtual machine introspection and dynamic information flow tracking.
 
-The virtual machine inspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing data labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
+The virtual machine introspection feature follows an event-driven programming model based on the publish-subscribe pattern. The event source is guest function call, and users need to register the corresponding event handler as needed. The dynamic information flow tracking functionality includes a series of interfaces for reading and writing data labels, with these interfaces, users can easily achieve whole-system dynamic information flow tracking as they need.
 
 ## Programming Interfaces
 
-### Virtual Machine Inspection Functionality
+### Virtual Machine Introspection Functionality
 
 Include the header file "sysemu/x-ray.h"
 
